@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twin Lanterns — Spot the Seven</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <header id="hud">
+    <div class="brand">
+      <span class="lamp" aria-hidden="true"></span>
+      <div>
+        <h1>Twin Lanterns</h1>
+        <p id="scene-name">Harbor at Dawn</p>
+      </div>
+    </div>
+    <div class="meters">
+      <div class="meter big"><span id="remaining">7</span><small>differences left</small></div>
+      <div class="meter"><span id="found">0 / 7</span><small>found</small></div>
+      <div class="meter"><span id="timer">2:30</span><small>time</small></div>
+      <div class="meter"><span id="score">0</span><small>score</small></div>
+      <div class="meter"><span id="combo">x1</span><small>combo</small></div>
+    </div>
+    <nav class="controls">
+      <button id="hint" type="button">Hint <b id="hints-left">3</b></button>
+      <button id="restart" type="button">Restart</button>
+      <button id="next" type="button">Next scene</button>
+    </nav>
+  </header>
+
+  <section id="stage" aria-label="Two nearly identical pictures">
+    <figure class="panel">
+      <canvas id="left" width="560" height="420"></canvas>
+      <figcaption>Original</figcaption>
+    </figure>
+    <div id="divider" aria-hidden="true"><span>vs</span></div>
+    <figure class="panel">
+      <canvas id="right" width="560" height="420"></canvas>
+      <figcaption>Twin</figcaption>
+    </figure>
+    <div id="overlay" hidden>
+      <div class="card">
+        <h2 id="overlay-title">Scene clear</h2>
+        <p id="overlay-text"></p>
+        <button id="overlay-button" type="button">Keep hunting</button>
+      </div>
+    </div>
+  </section>
+
+  <footer id="foot">
+    <div id="pips" aria-label="Progress"></div>
+    <p id="message">Click a difference in either picture. Seven are hiding in this scene.</p>
+    <p class="keys">Keys: <kbd>H</kbd> hint · <kbd>R</kbd> restart · <kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> scene · arrows + <kbd>Enter</kbd> aim</p>
+  </footer>
+</main>
+<script type="module" src="src/game.js"></script>
+</body>
+</html>
